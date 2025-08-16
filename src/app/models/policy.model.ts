@@ -1,18 +1,15 @@
 export interface Policy {
   id: string;
   policyNumber: string;
-  policyHolderName: string;
-  policyHolderEmail: string;
-  policyHolderPhone: string;
-  productId: string;
-  productName?: string;
-  startDate: string;
-  endDate: string;
-  premiumAmount: number;
-  coverageAmount: number;
-  status: 'active' | 'expired' | 'cancelled' | 'pending';
-  createdAt: string;
-  updatedAt: string;
+  HolderName: string;
+  StartDate: string;
+  EndDate: string;
+  CoverageAmount: number;
+  Premium: number;
+  Status: string;
+  CreatedAt: string;
+  UpdatedAt: string;
+  UserId: number;
 }
 
 export interface CreatePolicyRequest {

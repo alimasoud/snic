@@ -41,7 +41,7 @@ export class PolicyDetailComponent implements OnInit {
     this.policyService.getPolicy(id).subscribe({
       next: (policy) => {
         this.policy = policy;
-        this.loadProduct(policy.productId);
+        // this.loadProduct(policy.productId);
         this.loading = false;
       },
       error: (error) => {
@@ -66,19 +66,19 @@ export class PolicyDetailComponent implements OnInit {
   getPolicyDuration(): number {
     if (!this.policy) return 0;
     
-    const startDate = new Date(this.policy.startDate);
-    const endDate = new Date(this.policy.endDate);
+    const startDate = new Date(this.policy.StartDate);
+    const endDate = new Date(this.policy.EndDate);
     const diffTime = Math.abs(endDate.getTime() - startDate.getTime());
     return Math.ceil(diffTime / (1000 * 60 * 60 * 24));
   }
 
   getDaysRemaining(): number | null {
-    if (!this.policy || this.policy.status === 'expired' || this.policy.status === 'cancelled') {
+    if (!this.policy || this.policy.Status === 'expired' || this.policy.Status === 'cancelled') {
       return null;
     }
 
     const today = new Date();
-    const endDate = new Date(this.policy.endDate);
+    const endDate = new Date(this.policy.EndDate);
     const diffTime = endDate.getTime() - today.getTime();
     return Math.ceil(diffTime / (1000 * 60 * 60 * 24));
   }

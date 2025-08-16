@@ -14,6 +14,8 @@ export class HeaderComponent implements OnInit {
   isMobileMenuOpen = false;
   isLoggedIn = false;
   currentUser: User | null = null;
+  isAdmin: boolean = false;
+
 
   constructor(private authService: AuthService) {}
 
@@ -21,7 +23,15 @@ export class HeaderComponent implements OnInit {
     this.authService.currentUser$.subscribe(user => {
       this.currentUser = user;
       this.isLoggedIn = !!user;
+      console.log(user);
+      if (user) {
+        // Check role from user object
+        this.isAdmin = user.role === 'Admin';
+      } else {
+        this.isAdmin = false;
+      }
     });
+
   }
 
   toggleMobileMenu() {

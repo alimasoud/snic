@@ -1,25 +1,17 @@
 export interface Product {
-  id: string;
+  id: number;
   name: string;
-  description: string;
-  category: 'medical' | 'life' | 'motor' | 'property';
-  basePremium: number;
-  maxCoverage: number;
-  minCoverage: number;
-  features: string[];
+  price: number;
   isActive: boolean;
+  createdByUserId: number;
+  createdByUsername: string;
   createdAt: string;
-  updatedAt: string;
+  updatedAt: string | null;
 }
 
 export interface CreateProductRequest {
   name: string;
-  description: string;
-  category: 'medical' | 'life' | 'motor' | 'property';
-  basePremium: number;
-  maxCoverage: number;
-  minCoverage: number;
-  features: string[];
+  price: number;
   isActive: boolean;
 }
 

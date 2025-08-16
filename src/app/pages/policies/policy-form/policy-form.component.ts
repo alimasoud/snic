@@ -81,15 +81,15 @@ export class PolicyFormComponent implements OnInit {
     this.policyService.getPolicy(id).subscribe({
       next: (policy) => {
         this.formData = {
-          policyHolderName: policy.policyHolderName,
-          policyHolderEmail: policy.policyHolderEmail,
-          policyHolderPhone: policy.policyHolderPhone,
-          productId: policy.productId,
-          startDate: policy.startDate,
-          endDate: policy.endDate,
-          premiumAmount: policy.premiumAmount,
-          coverageAmount: policy.coverageAmount,
-          status: policy.status
+          policyHolderName: policy.HolderName,
+          policyHolderEmail: '', // Not available in Policy model
+          policyHolderPhone: '', // Not available in Policy model
+          productId: '', // Not available in Policy model
+          startDate: policy.StartDate,
+          endDate: policy.EndDate,
+          premiumAmount: policy.Premium,
+          coverageAmount: policy.CoverageAmount,
+          status: policy.Status
         };
         this.onProductChange(); // Set selected product
         this.loading = false;
@@ -108,7 +108,7 @@ export class PolicyFormComponent implements OnInit {
       
       // Set default premium based on product
       if (this.selectedProduct && !this.isEditMode) {
-        this.formData.premiumAmount = this.selectedProduct.basePremium;
+        this.formData.premiumAmount = this.selectedProduct.price;
       }
     } else {
       this.selectedProduct = null;

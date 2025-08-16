@@ -14,7 +14,7 @@ import { AuthService } from '../../services/auth.service';
   styleUrl: './login.component.css'
 })
 export class LoginComponent {
-  email: string = '';
+  username: string = '';
   password: string = '';
   rememberMe: boolean = false;
   showPassword: boolean = false;
@@ -30,20 +30,29 @@ export class LoginComponent {
     this.showPassword = !this.showPassword;
   }
 
-  async onSubmit() {
-    if (this.email && this.password) {
+  onSubmit() {
+    if (this.username && this.password) {
       this.isLoading = true;
       this.errorMessage = '';
       
-      try {
-        await this.authService.login(this.email, this.password);
-        // Redirect to policies page after successful login
-        this.router.navigate(['/policies']);
-      } catch (error) {
-        this.errorMessage = 'Invalid email or password. Please try again.';
-      } finally {
-        this.isLoading = false;
-      }
+      this.authService.login(this.username, this.password).subscribe({
+        next: (success) => {
+          if (success) {
+            if(this.authService.getCurrentUser()?.role === 'admin'){
+              this.router.navigate(['/policies']);
+            }else{
+              this.router.navigate(['/catalog']);
+            }
+          }
+        },
+        error: (error) => {
+          this.errorMessage = error.message || 'Invalid username or password. Please try again.';
+          this.isLoading = false;
+        },
+        complete: () => {
+          this.isLoading = false;
+        }
+      });
     }
   }
 }

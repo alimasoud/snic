@@ -113,26 +113,26 @@
               <tr *ngFor="let policy of filteredPolicies" class="hover:bg-gray-50">
                 <td class="px-6 py-4 whitespace-nowrap">
                   <div class="text-sm font-medium text-gray-900">{{ policy.policyNumber }}</div>
-                  <div class="text-sm text-gray-500">{{ policy.startDate | date:'mediumDate' }} - {{ policy.endDate | date:'mediumDate' }}</div>
+                  <div class="text-sm text-gray-500">{{ policy.StartDate | date:'mediumDate' }} - {{ policy.EndDate | date:'mediumDate' }}</div>
                 </td>
                 <td class="px-6 py-4 whitespace-nowrap">
-                  <div class="text-sm font-medium text-gray-900">{{ policy.policyHolderName }}</div>
-                  <div class="text-sm text-gray-500">{{ policy.policyHolderEmail }}</div>
+                  <div class="text-sm font-medium text-gray-900">{{ policy.HolderName }}</div>
+                  <div class="text-sm text-gray-500">N/A</div>
                 </td>
                 <td class="px-6 py-4 whitespace-nowrap">
-                  <div class="text-sm text-gray-900">{{ policy.productName }}</div>
+                  <div class="text-sm text-gray-900">N/A</div>
                 </td>
                 <td class="px-6 py-4 whitespace-nowrap">
-                  <div class="text-sm text-gray-900">BD {{ policy.coverageAmount | number:'1.2-2' }}</div>
-                  <div class="text-sm text-gray-500">Premium: BD {{ policy.premiumAmount | number:'1.2-2' }}</div>
+                  <div class="text-sm text-gray-900">BD {{ policy.CoverageAmount | number:'1.2-2' }}</div>
+                  <div class="text-sm text-gray-500">Premium: BD {{ policy.Premium | number:'1.2-2' }}</div>
                 </td>
                 <td class="px-6 py-4 whitespace-nowrap">
                   <span [ngClass]="{
-                    'bg-green-100 text-green-800': policy.status === 'active',
-                    'bg-yellow-100 text-yellow-800': policy.status === 'pending',
-                    'bg-red-100 text-red-800': policy.status === 'expired' || policy.status === 'cancelled'
+                    'bg-green-100 text-green-800': policy.Status === 'active',
+                    'bg-yellow-100 text-yellow-800': policy.Status === 'pending',
+                    'bg-red-100 text-red-800': policy.Status === 'expired' || policy.Status === 'cancelled'
                   }" class="inline-flex px-2 py-1 text-xs font-semibold rounded-full">
-                    {{ policy.status | titlecase }}
+                    {{ policy.Status | titlecase }}
                   </span>
                 </td>
                 <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">

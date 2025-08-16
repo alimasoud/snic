@@ -7,12 +7,14 @@ import { PolicyDetailComponent } from './pages/policies/policy-detail/policy-det
 import { ProductListComponent } from './pages/products/product-list/product-list.component';
 import { ProductFormComponent } from './pages/products/product-form/product-form.component';
 import { ProductDetailComponent } from './pages/products/product-detail/product-detail.component';
+import { ProductCatalogComponent } from './pages/products/product-catalog/product-catalog.component';
 import { AuthGuard } from './guards/auth.guard';
 
 export const routes: Routes = [
   { path: '', redirectTo: '/home', pathMatch: 'full' },
   { path: 'home', component: HomeComponent },
   { path: 'login', component: LoginComponent },
+  { path: 'catalog', component: ProductCatalogComponent },
   
   // Protected Policy Routes
   { 

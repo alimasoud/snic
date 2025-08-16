@@ -48,21 +48,20 @@ export class ProductDetailComponent implements OnInit {
   }
 
   calculatePremiumRate(): number {
-    if (!this.product || this.product.maxCoverage === 0) return 0;
+    if (!this.product || this.product.price === 0) return 0;
     
-    const rate = (this.product.basePremium / this.product.maxCoverage) * 100;
+    // Simple rate calculation based on price
+    const rate = (this.product.price / 1000) * 100;
     return Math.round(rate * 100) / 100; // Round to 2 decimal places
   }
 
   getCoverageRange(): number {
-    if (!this.product) return 0;
-    return this.product.maxCoverage - this.product.minCoverage;
+    // Fixed coverage range since we don't have min/max coverage anymore
+    return 99000; // 100,000 - 1,000
   }
 
   getCoverageMultiplier(): number {
-    if (!this.product || this.product.minCoverage === 0) return 0;
-    
-    const multiplier = this.product.maxCoverage / this.product.minCoverage;
-    return Math.round(multiplier * 10) / 10; // Round to 1 decimal place
+    // Fixed multiplier since we don't have min/max coverage anymore
+    return 100; // 100,000 / 1,000
   }
 }

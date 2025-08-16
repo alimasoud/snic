@@ -22,12 +22,7 @@ export class ProductFormComponent implements OnInit {
 
   formData: any = {
     name: '',
-    description: '',
-    category: '',
-    basePremium: 0,
-    maxCoverage: 0,
-    minCoverage: 0,
-    features: [''],
+    price: 0,
     isActive: true
   };
 
@@ -55,12 +50,7 @@ export class ProductFormComponent implements OnInit {
       next: (product) => {
         this.formData = {
           name: product.name,
-          description: product.description,
-          category: product.category,
-          basePremium: product.basePremium,
-          maxCoverage: product.maxCoverage,
-          minCoverage: product.minCoverage,
-          features: [...product.features, ''], // Add empty field for new feature
+          price: product.price,
           isActive: product.isActive
         };
         this.loading = false;
@@ -89,17 +79,9 @@ export class ProductFormComponent implements OnInit {
     this.loading = true;
     this.error = '';
 
-    // Filter out empty features
-    const features = this.formData.features.filter((feature: string) => feature.trim() !== '');
-
     const request: CreateProductRequest | UpdateProductRequest = {
       name: this.formData.name,
-      description: this.formData.description,
-      category: this.formData.category,
-      basePremium: Number(this.formData.basePremium),
-      maxCoverage: Number(this.formData.maxCoverage),
-      minCoverage: Number(this.formData.minCoverage),
-      features: features,
+      price: Number(this.formData.price),
       isActive: this.formData.isActive
     };
 

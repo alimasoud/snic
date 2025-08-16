@@ -1,22 +1,37 @@
 import { Injectable } from '@angular/core';
-import { BehaviorSubject, Observable } from 'rxjs';
+import { HttpClient, HttpErrorResponse } from '@angular/common/http';
+import { BehaviorSubject, Observable, throwError, catchError, of, map } from 'rxjs';
 import { Router } from '@angular/router';
+import { environment } from '../../environments/environment';
 
 export interface User {
-  id: string;
-  email: string;
-  name: string;
+  username: string;
   role: string;
+}
+
+export interface LoginRequest {
+  username: string;
+  password: string;
+}
+
+export interface LoginResponse {
+  data: {
+    username: string;
+    token: string;
+    role: string;
+  };
 }
 
 @Injectable({
   providedIn: 'root'
 })
 export class AuthService {
+  private apiUrl = environment.apiUrl;
   private currentUserSubject = new BehaviorSubject<User | null>(null);
   public currentUser$ = this.currentUserSubject.asObservable();
+  
 
-  constructor(private router: Router) {
+  constructor(private router: Router, private http: HttpClient) {
     // Check if user is already logged in on service initialization
     const storedUser = localStorage.getItem('currentUser');
     if (storedUser) {
@@ -24,30 +39,37 @@ export class AuthService {
     }
   }
 
-  login(email: string, password: string): Promise<boolean> {
-    return new Promise((resolve, reject) => {
-      // Simulate API call
-      setTimeout(() => {
-        // Demo credentials
-        if (email === 'demo@snic.com.bh' && password === 'demo123') {
-          const user: User = {
-            id: '1',
-            email: email,
-            name: 'Demo User',
-            role: 'admin'
-          };
-          
-          // Store user in localStorage and update subject
-          localStorage.setItem('currentUser', JSON.stringify(user));
-          localStorage.setItem('token', 'demo-jwt-token');
-          this.currentUserSubject.next(user);
-          
-          resolve(true);
-        } else {
-          reject('Invalid credentials');
-        }
-      }, 1000);
-    });
+  private handleError(error: HttpErrorResponse): Observable<never> {
+    console.error('Auth Error:', error);
+    return throwError(() => new Error(error.error?.message || error.message || 'Authentication failed'));
+  }
+
+  login(username: string, password: string): Observable<boolean> {
+    const loginData: LoginRequest = { username, password };
+    
+    return this.http.post<LoginResponse>(`${this.apiUrl}/auth/login`, loginData).pipe(
+      map((response: LoginResponse) => {
+        console.log(loginData);
+        this.handleLoginSuccess(response);
+        return true;
+      }),
+      catchError(() => {
+        return of(false);
+        // observer.error(new Error('Invalid username or password'));
+      })
+    );
+  }
+
+ 
+
+  private handleLoginSuccess(response: LoginResponse): void {
+    // Store user in localStorage and update subject
+    console.log(response);
+    localStorage.setItem('currentUser', JSON.stringify(response.data.username));
+    console.log(response.data.username); 
+    localStorage.setItem('token', response.data.token);
+    console.log(response.data.token);
+    this.currentUserSubject.next(response.data as User);
   }
 
   logout(): void {

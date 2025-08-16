@@ -71,11 +71,11 @@ export class PolicyListComponent implements OnInit {
     this.filteredPolicies = this.policies.filter(policy => {
       const matchesSearch = !this.searchTerm || 
         policy.policyNumber.toLowerCase().includes(this.searchTerm.toLowerCase()) ||
-        policy.policyHolderName.toLowerCase().includes(this.searchTerm.toLowerCase());
+        policy.HolderName.toLowerCase().includes(this.searchTerm.toLowerCase());
       
-      const matchesStatus = !this.statusFilter || policy.status === this.statusFilter;
+      const matchesStatus = !this.statusFilter || policy.Status === this.statusFilter;
       
-      const matchesProduct = !this.productFilter || policy.productId === this.productFilter;
+      const matchesProduct = !this.productFilter; // productId not available in Policy model
       
       return matchesSearch && matchesStatus && matchesProduct;
     });

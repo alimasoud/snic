@@ -22,7 +22,6 @@ export class ProductListComponent implements OnInit {
 
   // Filter properties
   searchTerm = '';
-  categoryFilter = '';
   statusFilter = '';
 
   constructor(private productService: ProductService) {}
@@ -52,16 +51,13 @@ export class ProductListComponent implements OnInit {
   filterProducts() {
     this.filteredProducts = this.products.filter(product => {
       const matchesSearch = !this.searchTerm || 
-        product.name.toLowerCase().includes(this.searchTerm.toLowerCase()) ||
-        product.description.toLowerCase().includes(this.searchTerm.toLowerCase());
-      
-      const matchesCategory = !this.categoryFilter || product.category === this.categoryFilter;
+        product.name.toLowerCase().includes(this.searchTerm.toLowerCase());
       
       const matchesStatus = !this.statusFilter || 
         (this.statusFilter === 'active' && product.isActive) ||
         (this.statusFilter === 'inactive' && !product.isActive);
       
-      return matchesSearch && matchesCategory && matchesStatus;
+      return matchesSearch && matchesStatus;
     });
   }
 
