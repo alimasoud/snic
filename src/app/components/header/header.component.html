@@ -1,0 +1,87 @@
+<header class="bg-white shadow-lg sticky top-0 z-50 rounded-lg">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex justify-between items-center py-4">
+      
+      <div class="flex items-center">
+        <div class="flex-shrink-0">
+          <img class="h-12 w-auto" src="/assets/logo-dark.png" alt="SNIC" />
+        </div>
+      </div>
+
+      <!-- Desktop screen -->
+      <nav class="hidden md:flex space-x-8">
+        <a routerLink="/home" class="text-gray-700 hover:text-blue-600 px-3 py-2 text-sm font-medium transition-colors">Home</a>
+        
+        <!-- Show admin links if user is logged in -->
+        <ng-container *ngIf="isLoggedIn">
+          <a routerLink="/policies" class="text-gray-700 hover:text-blue-600 px-3 py-2 text-sm font-medium transition-colors">Policies</a>
+          <a routerLink="/products" class="text-gray-700 hover:text-blue-600 px-3 py-2 text-sm font-medium transition-colors">Products</a>
+        </ng-container>
+        
+        <!-- Show public links if user is not logged in -->
+        <ng-container *ngIf="!isLoggedIn">
+          <div class="relative group">
+            <button class="text-gray-700 hover:text-blue-600 px-3 py-2 text-sm font-medium transition-colors flex items-center">
+              Corporate
+              <svg class="ml-1 h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+              </svg>
+            </button>
+            <div class="absolute left-0 mt-2 w-48 bg-white rounded-md shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200">
+              <div class="py-1">
+                <a href="#" class="block px-4 py-2 text-sm text-gray-700 hover:bg-blue-50 hover:text-blue-600">Group Medical</a>
+                <a href="#" class="block px-4 py-2 text-sm text-gray-700 hover:bg-blue-50 hover:text-blue-600">Group Life</a>
+                <a href="#" class="block px-4 py-2 text-sm text-gray-700 hover:bg-blue-50 hover:text-blue-600">Motor Insurance</a>
+              </div>
+            </div>
+          </div>
+          <a href="#" class="text-gray-700 hover:text-blue-600 px-3 py-2 text-sm font-medium transition-colors">Individual</a>
+          <a href="#" class="text-gray-700 hover:text-blue-600 px-3 py-2 text-sm font-medium transition-colors">About Us</a>
+          <a href="#" class="text-gray-700 hover:text-blue-600 px-3 py-2 text-sm font-medium transition-colors">Contact</a>
+        </ng-container>
+      </nav>
+
+      <!-- Auth Button -->
+      <div class="hidden md:flex items-center">
+        <ng-container *ngIf="!isLoggedIn">
+          <a routerLink="/login" class="bg-blue-900 text-white px-4 py-1 rounded-full hover:bg-blue-800">
+            Login
+          </a>
+        </ng-container>
+        <ng-container *ngIf="isLoggedIn">
+          <div class="flex items-center space-x-4">
+            <span class="text-sm text-gray-700">Welcome, {{ currentUser?.name }}</span>
+            <button 
+              (click)="logout()"
+              class="bg-red-600 text-white px-4 py-1 rounded-full hover:bg-red-700">
+              Logout
+            </button>
+          </div>
+        </ng-container>
+      </div>
+
+      <!-- burger menu button -->
+      <div class="md:hidden">
+        <button type="button" class="text-gray-700 hover:text-blue-600 focus:outline-none focus:text-blue-600 p-2 rounded-md" (click)="toggleMobileMenu()">
+          <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile menu -->
+    <div class="md:hidden" [class.hidden]="!isMobileMenuOpen">
+      <div class="px-2 pt-2 pb-3 space-y-1 bg-white border-t">
+        <a href="#" class="text-gray-700 hover:text-blue-600 block px-3 py-2 text-base font-medium">Home</a>
+        <a href="#" class="text-gray-700 hover:text-blue-600 block px-3 py-2 text-base font-medium">Group Medical</a>
+        <a href="#" class="text-gray-700 hover:text-blue-600 block px-3 py-2 text-base font-medium">Group Life</a>
+        <a href="#" class="text-gray-700 hover:text-blue-600 block px-3 py-2 text-base font-medium">Motor Insurance</a>
+        <a href="#" class="text-gray-700 hover:text-blue-600 block px-3 py-2 text-base font-medium">Individual</a>
+        <a href="#" class="text-gray-700 hover:text-blue-600 block px-3 py-2 text-base font-medium">About Us</a>
+        <a href="#" class="text-gray-700 hover:text-blue-600 block px-3 py-2 text-base font-medium">Contact</a>
+        <a href="#" class="bg-blue-600 text-white block px-3 py-2 text-base font-medium rounded-md mt-4">Get Quote</a>
+      </div>
+    </div>
+  </div>
+</header>
