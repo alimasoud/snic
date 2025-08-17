@@ -5,9 +5,7 @@ import { Router, ActivatedRoute, RouterModule } from '@angular/router';
 import { HeaderComponent } from '../../../components/header/header.component';
 import { FooterComponent } from '../../../components/footer/footer.component';
 import { PolicyService } from '../../../services/policy.service';
-import { ProductService } from '../../../services/product.service';
 import { Policy, CreatePolicyRequest, UpdatePolicyRequest } from '../../../models/policy.model';
-import { Product } from '../../../models/product.model';
 
 @Component({
   selector: 'app-policy-form',
@@ -22,31 +20,26 @@ export class PolicyFormComponent implements OnInit {
   loading = false;
   error = '';
 
-  products: Product[] = [];
-  selectedProduct: Product | null = null;
+  // Products removed since not needed in policy form
 
   formData: any = {
-    policyHolderName: '',
-    policyHolderEmail: '',
-    policyHolderPhone: '',
-    productId: '',
-    startDate: '',
-    endDate: '',
-    premiumAmount: 0,
-    coverageAmount: 0,
+    policyNumber: '',
+    HolderName: '',
+    StartDate: '',
+    EndDate: '',
+    Premium: 1000,
+    CoverageAmount: 10000,
+    UserId: 1,
     status: 'pending'
   };
 
   constructor(
     private policyService: PolicyService,
-    private productService: ProductService,
-    private router: Router,
+    public router: Router,
     private route: ActivatedRoute
   ) {}
 
   ngOnInit() {
-    this.loadProducts();
-    
     // Check if we're in edit mode
     this.policyId = this.route.snapshot.paramMap.get('id');
     this.isEditMode = !!this.policyId;
@@ -58,20 +51,49 @@ export class PolicyFormComponent implements OnInit {
       const today = new Date();
       const nextYear = new Date(today.getFullYear() + 1, today.getMonth(), today.getDate());
       
-      this.formData.startDate = today.toISOString().split('T')[0];
-      this.formData.endDate = nextYear.toISOString().split('T')[0];
+      this.formData.StartDate = today.toISOString().split('T')[0];
+      this.formData.EndDate = nextYear.toISOString().split('T')[0];
     }
   }
 
-  loadProducts() {
-    this.productService.getActiveProducts().subscribe({
-      next: (products) => {
-        this.products = products;
-      },
-      error: (error) => {
-        console.error('Error loading products:', error);
-      }
+  // loadProducts method removed since products are not needed
+
+  isFormValid(): boolean {
+    const isValid = !!(
+      this.formData.HolderName && 
+      this.formData.StartDate && 
+      this.formData.EndDate && 
+      this.formData.Premium > 0 && 
+      this.formData.CoverageAmount >= 1000 && 
+      this.formData.CoverageAmount <= 100000 &&
+      this.formData.UserId > 0
+    );
+    
+    console.log('Form validation:', {
+      HolderName: this.formData.HolderName,
+      StartDate: this.formData.StartDate,
+      EndDate: this.formData.EndDate,
+      Premium: this.formData.Premium,
+      CoverageAmount: this.formData.CoverageAmount,
+      UserId: this.formData.UserId,
+      isValid: isValid
     });
+    
+    return isValid;
+  }
+
+  testSubmit() {
+    console.log('Test submit clicked');
+    console.log('Current form data:', this.formData);
+    console.log('Form valid:', this.isFormValid());
+    
+
+    
+    console.log('Updated form data:', this.formData);
+    console.log('Form valid after update:', this.isFormValid());
+    
+    // Try to submit
+    this.onSubmit();
   }
 
   loadPolicy(id: string) {
@@ -81,17 +103,15 @@ export class PolicyFormComponent implements OnInit {
     this.policyService.getPolicy(id).subscribe({
       next: (policy) => {
         this.formData = {
-          policyHolderName: policy.HolderName,
-          policyHolderEmail: '', // Not available in Policy model
-          policyHolderPhone: '', // Not available in Policy model
-          productId: '', // Not available in Policy model
-          startDate: policy.StartDate,
-          endDate: policy.EndDate,
-          premiumAmount: policy.Premium,
-          coverageAmount: policy.CoverageAmount,
+          policyNumber: policy.policyNumber,
+          HolderName: policy.HolderName,
+          StartDate: policy.StartDate,
+          EndDate: policy.EndDate,
+          Premium: policy.Premium,
+          CoverageAmount: policy.CoverageAmount,
+          UserId: policy.UserId,
           status: policy.Status
         };
-        this.onProductChange(); // Set selected product
         this.loading = false;
       },
       error: (error) => {
@@ -102,18 +122,7 @@ export class PolicyFormComponent implements OnInit {
     });
   }
 
-  onProductChange() {
-    if (this.formData.productId) {
-      this.selectedProduct = this.products.find(p => p.id === this.formData.productId) || null;
-      
-      // Set default premium based on product
-      if (this.selectedProduct && !this.isEditMode) {
-        this.formData.premiumAmount = this.selectedProduct.price;
-      }
-    } else {
-      this.selectedProduct = null;
-    }
-  }
+  // Product selection removed since productId is not in the Policy model
 
   onSubmit() {
     if (this.loading) return;
@@ -122,14 +131,13 @@ export class PolicyFormComponent implements OnInit {
     this.error = '';
 
     const request: CreatePolicyRequest | UpdatePolicyRequest = {
-      policyHolderName: this.formData.policyHolderName,
-      policyHolderEmail: this.formData.policyHolderEmail,
-      policyHolderPhone: this.formData.policyHolderPhone,
-      productId: this.formData.productId,
-      startDate: this.formData.startDate,
-      endDate: this.formData.endDate,
-      premiumAmount: Number(this.formData.premiumAmount),
-      coverageAmount: Number(this.formData.coverageAmount)
+      policyNumber: this.formData.policyNumber || `POL-${Date.now()}`,
+      HolderName: this.formData.HolderName,
+      StartDate: this.formData.StartDate,
+      EndDate: this.formData.EndDate,
+      Premium: Number(this.formData.Premium),
+      CoverageAmount: Number(this.formData.CoverageAmount),
+      UserId: this.formData.UserId || 1
     };
 
     if (this.isEditMode) {

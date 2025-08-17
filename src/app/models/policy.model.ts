@@ -13,14 +13,13 @@ export interface Policy {
 }
 
 export interface CreatePolicyRequest {
-  policyHolderName: string;
-  policyHolderEmail: string;
-  policyHolderPhone: string;
-  productId: string;
-  startDate: string;
-  endDate: string;
-  premiumAmount: number;
-  coverageAmount: number;
+  policyNumber: string;
+  HolderName: string;
+  StartDate: string;
+  EndDate: string;
+  CoverageAmount: number;
+  Premium: number;
+  UserId: number;
 }
 
 export interface UpdatePolicyRequest extends Partial<CreatePolicyRequest> {

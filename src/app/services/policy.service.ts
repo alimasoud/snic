@@ -20,19 +20,18 @@ export class PolicyService {
 
   // Get all policies
   getPolicies(): Observable<Policy[]> {
-    return this.http.get<{data: Policy[]}>(`${this.apiUrl}/policies`).pipe(
+    return this.http.get<{ data: Policy[] }>(`${this.apiUrl}/policies`).pipe(
       map(response => {
-        // extract the data array
+
         const policies = response.data;
-  
-        // check if it has items
+
+
         if (policies && policies.length > 0) {
           return policies;
         } else {
           throw new Error("No policies found");
         }
       }),
-      // catchError(() => this.getFallbackPolicies())
     );
   }
 
@@ -40,10 +39,6 @@ export class PolicyService {
   getPolicy(id: string): Observable<Policy> {
     return this.http.get<Policy>(`${this.apiUrl}/policies/${id}`).pipe(
       catchError(() => {
-        // const policy = this.fallbackPolicies.find(p => p.id === id);
-        // if (policy) {
-        //   return of(policy).pipe(delay(300));
-        // }
         return throwError(() => new Error('Policy not found'));
       })
     );
@@ -51,8 +46,9 @@ export class PolicyService {
 
   // Create new policy
   createPolicy(policyData: CreatePolicyRequest): Observable<Policy> {
-    return this.http.post<{success: boolean, data?: Policy, message?: string}>(`${this.apiUrl}/policies`, policyData).pipe(
+    return this.http.post<{ success: boolean, data?: Policy, message?: string }>(`${this.apiUrl}/policies`, policyData).pipe(
       map(response => {
+        console.log(response);
         if (response.success && response.data) {
           return response.data;
         } else {
@@ -65,7 +61,7 @@ export class PolicyService {
 
   // Update policy
   updatePolicy(id: string, policyData: UpdatePolicyRequest): Observable<Policy> {
-    return this.http.put<{success: boolean, data?: Policy, message?: string}>(`${this.apiUrl}/policies/${id}`, policyData).pipe(
+    return this.http.put<{ success: boolean, data?: Policy, message?: string }>(`${this.apiUrl}/policies/${id}`, policyData).pipe(
       map(response => {
         if (response.success && response.data) {
           return response.data;
@@ -79,7 +75,7 @@ export class PolicyService {
 
   // Delete policy
   deletePolicy(id: string): Observable<boolean> {
-    return this.http.delete<{success: boolean, message?: string}>(`${this.apiUrl}/policies/${id}`).pipe(
+    return this.http.delete<{ success: boolean, message?: string }>(`${this.apiUrl}/policies/${id}`).pipe(
       map(response => {
         if (response.success) {
           return true;
