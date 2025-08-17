@@ -16,6 +16,8 @@
         <ng-container *ngIf="isLoggedIn && !isAdmin">
           <a routerLink="/catalog"
             class="text-gray-700 hover:text-blue-600 px-3 py-2 text-sm font-medium transition-colors">Products</a>
+          <a routerLink="/my-policies"
+            class="text-gray-700 hover:text-blue-600 px-3 py-2 text-sm font-medium transition-colors">My Policies</a>
         </ng-container>
 
         <!-- Show admin links if user is logged in -->
@@ -95,6 +97,8 @@
         <ng-container *ngIf="isLoggedIn && !isAdmin">
           <a routerLink="/catalog"
             class="text-gray-700 hover:text-blue-600 block px-3 py-2 text-base font-medium">Products</a>
+          <a routerLink="/my-policies"
+            class="text-gray-700 hover:text-blue-600 block px-3 py-2 text-base font-medium">My Policies</a>
         </ng-container>
 
         <ng-container *ngIf="isLoggedIn && isAdmin">

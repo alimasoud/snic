@@ -75,10 +75,16 @@ export class PolicyListComponent implements OnInit {
       
       const matchesStatus = !this.statusFilter || policy.Status === this.statusFilter;
       
-      const matchesProduct = !this.productFilter; // productId not available in Policy model
+      const matchesProduct = !this.productFilter || (policy.productId && policy.productId.toString() === this.productFilter);
       
       return matchesSearch && matchesStatus && matchesProduct;
     });
+  }
+
+  getProductName(productId: number | undefined): string {
+    if (!productId) return 'N/A';
+    const product = this.products.find(p => p.id === productId);
+    return product ? product.name : 'Unknown Product';
   }
 
   deletePolicy(policy: Policy) {

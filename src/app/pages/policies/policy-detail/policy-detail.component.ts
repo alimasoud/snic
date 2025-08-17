@@ -66,8 +66,8 @@ export class PolicyDetailComponent implements OnInit {
   getPolicyDuration(): number {
     if (!this.policy) return 0;
     
-    const startDate = new Date(this.policy.StartDate);
-    const endDate = new Date(this.policy.EndDate);
+    const startDate = new Date(this.policy.startDate);
+    const endDate = new Date(this.policy.endDate);
     const diffTime = Math.abs(endDate.getTime() - startDate.getTime());
     return Math.ceil(diffTime / (1000 * 60 * 60 * 24));
   }
@@ -78,7 +78,7 @@ export class PolicyDetailComponent implements OnInit {
     }
 
     const today = new Date();
-    const endDate = new Date(this.policy.EndDate);
+    const endDate = new Date(this.policy.endDate);
     const diffTime = endDate.getTime() - today.getTime();
     return Math.ceil(diffTime / (1000 * 60 * 60 * 24));
   }

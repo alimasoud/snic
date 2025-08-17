@@ -8,6 +8,8 @@ import { ProductListComponent } from './pages/products/product-list/product-list
 import { ProductFormComponent } from './pages/products/product-form/product-form.component';
 import { ProductDetailComponent } from './pages/products/product-detail/product-detail.component';
 import { ProductCatalogComponent } from './pages/products/product-catalog/product-catalog.component';
+import { MyPoliciesComponent } from './pages/policies/my-policies/my-policies.component';
+
 import { AuthGuard } from './guards/auth.guard';
 
 export const routes: Routes = [
@@ -15,50 +17,53 @@ export const routes: Routes = [
   { path: 'home', component: HomeComponent },
   { path: 'login', component: LoginComponent },
   { path: 'catalog', component: ProductCatalogComponent },
-  
-  // Protected Policy Routes
-  { 
-    path: 'policies', 
+  {
+    path: 'my-policies',
+    component: MyPoliciesComponent,
+    canActivate: [AuthGuard]
+  },
+  {
+    path: 'policies',
     component: PolicyListComponent,
     canActivate: [AuthGuard]
   },
-  { 
-    path: 'policies/create', 
+  {
+    path: 'policies/create',
     component: PolicyFormComponent,
     canActivate: [AuthGuard]
   },
-  { 
-    path: 'policies/:id', 
+  {
+    path: 'policies/:id',
     component: PolicyDetailComponent,
     canActivate: [AuthGuard]
   },
-  { 
-    path: 'policies/:id/edit', 
+  {
+    path: 'policies/:id/edit',
     component: PolicyFormComponent,
     canActivate: [AuthGuard]
   },
-  
+
   // Protected Product Routes
-  { 
-    path: 'products', 
+  {
+    path: 'products',
     component: ProductListComponent,
     canActivate: [AuthGuard]
   },
-  { 
-    path: 'products/create', 
+  {
+    path: 'products/create',
     component: ProductFormComponent,
     canActivate: [AuthGuard]
   },
-  { 
-    path: 'products/:id', 
+  {
+    path: 'products/:id',
     component: ProductDetailComponent,
     canActivate: [AuthGuard]
   },
-  { 
-    path: 'products/:id/edit', 
+  {
+    path: 'products/:id/edit',
     component: ProductFormComponent,
     canActivate: [AuthGuard]
   },
-  
+
   { path: '**', redirectTo: '/home' }
 ];

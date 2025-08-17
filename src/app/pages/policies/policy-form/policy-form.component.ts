@@ -5,7 +5,10 @@ import { Router, ActivatedRoute, RouterModule } from '@angular/router';
 import { HeaderComponent } from '../../../components/header/header.component';
 import { FooterComponent } from '../../../components/footer/footer.component';
 import { PolicyService } from '../../../services/policy.service';
+import { ProductService } from '../../../services/product.service';
+import { AuthService } from '../../../services/auth.service';
 import { Policy, CreatePolicyRequest, UpdatePolicyRequest } from '../../../models/policy.model';
+import { Product } from '../../../models/product.model';
 
 @Component({
   selector: 'app-policy-form',
@@ -30,16 +33,27 @@ export class PolicyFormComponent implements OnInit {
     Premium: 1000,
     CoverageAmount: 10000,
     UserId: 1,
-    status: 'pending'
+    ProductId: null,
+    Status: 'pending'
   };
+
+  products: Product[] = [];
 
   constructor(
     private policyService: PolicyService,
+    private productService: ProductService,
+    private authService: AuthService,
     public router: Router,
     private route: ActivatedRoute
   ) {}
 
   ngOnInit() {
+    // Set current user ID
+    this.formData.UserId = this.authService.getUserId() || 1;
+    
+    // Load products for selection
+    this.loadProducts();
+    
     // Check if we're in edit mode
     this.policyId = this.route.snapshot.paramMap.get('id');
     this.isEditMode = !!this.policyId;
@@ -56,45 +70,31 @@ export class PolicyFormComponent implements OnInit {
     }
   }
 
-  // loadProducts method removed since products are not needed
+  loadProducts() {
+    this.productService.getProducts().subscribe({
+      next: (products) => {
+        this.products = products;
+      },
+      error: (error) => {
+        console.error('Error loading products:', error);
+      }
+    });
+  }
 
   isFormValid(): boolean {
-    const isValid = !!(
+    return !!(
       this.formData.HolderName && 
       this.formData.StartDate && 
       this.formData.EndDate && 
       this.formData.Premium > 0 && 
       this.formData.CoverageAmount >= 1000 && 
       this.formData.CoverageAmount <= 100000 &&
-      this.formData.UserId > 0
+      this.formData.UserId > 0 &&
+      this.formData.ProductId
     );
-    
-    console.log('Form validation:', {
-      HolderName: this.formData.HolderName,
-      StartDate: this.formData.StartDate,
-      EndDate: this.formData.EndDate,
-      Premium: this.formData.Premium,
-      CoverageAmount: this.formData.CoverageAmount,
-      UserId: this.formData.UserId,
-      isValid: isValid
-    });
-    
-    return isValid;
   }
 
-  testSubmit() {
-    console.log('Test submit clicked');
-    console.log('Current form data:', this.formData);
-    console.log('Form valid:', this.isFormValid());
-    
 
-    
-    console.log('Updated form data:', this.formData);
-    console.log('Form valid after update:', this.isFormValid());
-    
-    // Try to submit
-    this.onSubmit();
-  }
 
   loadPolicy(id: string) {
     this.loading = true;
@@ -105,12 +105,13 @@ export class PolicyFormComponent implements OnInit {
         this.formData = {
           policyNumber: policy.policyNumber,
           HolderName: policy.HolderName,
-          StartDate: policy.StartDate,
-          EndDate: policy.EndDate,
-          Premium: policy.Premium,
+          StartDate: policy.startDate,
+          EndDate: policy.endDate,
+          Premium: policy.premium,
           CoverageAmount: policy.CoverageAmount,
-          UserId: policy.UserId,
-          status: policy.Status
+          UserId: policy.userId,
+          ProductId: policy.productId,
+          Status: policy.Status
         };
         this.loading = false;
       },
@@ -129,7 +130,7 @@ export class PolicyFormComponent implements OnInit {
 
     this.loading = true;
     this.error = '';
-
+console.log(this.formData);
     const request: CreatePolicyRequest | UpdatePolicyRequest = {
       policyNumber: this.formData.policyNumber || `POL-${Date.now()}`,
       HolderName: this.formData.HolderName,
@@ -137,11 +138,12 @@ export class PolicyFormComponent implements OnInit {
       EndDate: this.formData.EndDate,
       Premium: Number(this.formData.Premium),
       CoverageAmount: Number(this.formData.CoverageAmount),
-      UserId: this.formData.UserId || 1
+      UserId: this.formData.UserId || 1,
+      ProductId: this.formData.ProductId
     };
 
     if (this.isEditMode) {
-      (request as UpdatePolicyRequest).status = this.formData.status;
+      (request as UpdatePolicyRequest).Status = this.formData.Status;
     }
 
     const operation = this.isEditMode 

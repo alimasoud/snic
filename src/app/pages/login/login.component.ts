@@ -41,7 +41,7 @@ export class LoginComponent {
             if(this.authService.getCurrentUser()?.role === 'admin'){
               this.router.navigate(['/policies']);
             }else{
-              this.router.navigate(['/catalog']);
+              this.router.navigate(['/my-policies']);
             }
           }
         },

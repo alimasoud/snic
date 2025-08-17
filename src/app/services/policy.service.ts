@@ -25,7 +25,7 @@ export class PolicyService {
 
         const policies = response.data;
 
-
+        console.log(response);
         if (policies && policies.length > 0) {
           return policies;
         } else {
@@ -36,6 +36,21 @@ export class PolicyService {
   }
 
   // Get policy by ID
+  getUserPolicies(userId: number): Observable<Policy[]> {
+    return this.http.get<{ data: Policy[] }>(`${this.apiUrl}/Policies/by-user/${userId}`).pipe(
+      map(response => {
+        const policies = response.data;
+        console.log(response);
+        if (policies && policies.length > 0) {
+          return policies;
+        } else {
+          throw new Error("No policies found for user");
+        }
+      }),
+      catchError(this.handleError)
+    );
+  }
+
   getPolicy(id: string): Observable<Policy> {
     return this.http.get<Policy>(`${this.apiUrl}/policies/${id}`).pipe(
       catchError(() => {

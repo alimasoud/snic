@@ -7,6 +7,7 @@ import { environment } from '../../environments/environment';
 export interface User {
   username: string;
   role: string;
+  userId: number;
 }
 
 export interface LoginRequest {
@@ -19,6 +20,7 @@ export interface LoginResponse {
     username: string;
     token: string;
     role: string;
+    userId?: number;
   };
 }
 
@@ -32,7 +34,6 @@ export class AuthService {
   
 
   constructor(private router: Router, private http: HttpClient) {
-    // Check if user is already logged in on service initialization
     const storedUser = localStorage.getItem('currentUser');
     if (storedUser) {
       this.currentUserSubject.next(JSON.parse(storedUser));
@@ -63,19 +64,22 @@ export class AuthService {
  
 
   private handleLoginSuccess(response: LoginResponse): void {
-    // Store user in localStorage and update subject
-    console.log(response);
+    
+
     localStorage.setItem('currentUser', JSON.stringify(response.data.username));
-    console.log(response.data.username); 
     localStorage.setItem('token', response.data.token);
-    console.log(response.data.token);
+    
+    if (response.data.userId) {
+      localStorage.setItem('userId', response.data.userId.toString());
+    }
+    
     this.currentUserSubject.next(response.data as User);
   }
 
   logout(): void {
-    // Remove user from localStorage and update subject
     localStorage.removeItem('currentUser');
     localStorage.removeItem('token');
+    localStorage.removeItem('userId');
     this.currentUserSubject.next(null);
     this.router.navigate(['/login']);
   }
@@ -90,5 +94,10 @@ export class AuthService {
 
   getToken(): string | null {
     return localStorage.getItem('token');
+  }
+
+  getUserId(): number | null {
+    const userId = localStorage.getItem('userId');
+    return userId ? parseInt(userId, 10) : null;
   }
 }

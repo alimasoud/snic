@@ -2,14 +2,15 @@ export interface Policy {
   id: string;
   policyNumber: string;
   HolderName: string;
-  StartDate: string;
-  EndDate: string;
+  startDate: string;
+  endDate: string;
   CoverageAmount: number;
-  Premium: number;
+  premium: number;
   Status: string;
   CreatedAt: string;
   UpdatedAt: string;
-  UserId: number;
+  userId: number;
+  productId?: number;
 }
 
 export interface CreatePolicyRequest {
@@ -20,8 +21,9 @@ export interface CreatePolicyRequest {
   CoverageAmount: number;
   Premium: number;
   UserId: number;
+  ProductId?: number;
 }
 
 export interface UpdatePolicyRequest extends Partial<CreatePolicyRequest> {
-  status?: 'active' | 'expired' | 'cancelled' | 'pending';
+  Status?: 'active' | 'expired' | 'cancelled' | 'pending';
 }
